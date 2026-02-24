@@ -1,0 +1,149 @@
+
+<?php
+session_start();
+
+$valid_username = "admin";
+$valid_password = "admin123";
+
+if(isset($_POST['login'])){
+    if($_POST['username'] == $valid_username && $_POST['password'] == $valid_password){
+        $_SESSION['admin'] = true;
+    } else {
+        $error = "Username atau Password salah!";
+    }
+}
+
+if(isset($_GET['logout'])){
+    session_destroy();
+    header("Location: index.php");
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRUB MAUL LING</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body{
+background:#0f172a;
+color:white;
+font-family:Segoe UI;
+}
+.gold{color:gold;}
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url("https://images.unsplash.com/photo-1492724441997-5dc865305da7");
+background-size:cover;
+}
+.card{
+background:#1e293b;
+border:none;
+}
+</style>
+</head>
+<body>
+
+<?php if(!isset($_SESSION['admin'])){ ?>
+
+<!-- ================= WEBSITE CUSTOMER ================= -->
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand gold">GRUB MAUL LING</a>
+<button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#loginModal">Login Admin</button>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1 class="gold">GRUB MAUL LING</h1>
+<h4>CEO: MAULANA AR ROSYID</h4>
+<p>Perusahaan Digital & Teknologi Modern</p>
+</div>
+</section>
+
+<div class="container py-5">
+<h2 class="gold text-center mb-4">Layanan Kami</h2>
+<div class="row">
+<div class="col-md-4">
+<div class="card p-4 text-center">
+<h4>Web Development</h4>
+<p>Membangun website profesional & modern.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card p-4 text-center">
+<h4>Digital Marketing</h4>
+<p>Meningkatkan brand & penjualan bisnis Anda.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card p-4 text-center">
+<h4>IT Consulting</h4>
+<p>Solusi teknologi terbaik untuk perusahaan.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal">
+<div class="modal-dialog">
+<div class="modal-content bg-dark text-white">
+<div class="modal-header">
+<h5>Login Admin</h5>
+</div>
+<div class="modal-body">
+
+<?php if(isset($error)){ ?>
+<div class="alert alert-danger"><?php echo $error; ?></div>
+<?php } ?>
+
+<form method="POST">
+<input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+<input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
+<button name="login" class="btn btn-warning w-100">Login</button>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+<?php } else { ?>
+
+<!-- ================= DASHBOARD ADMIN ================= -->
+
+<nav class="navbar navbar-dark bg-black">
+<div class="container">
+<a class="navbar-brand gold">ADMIN PANEL - GRUB MAUL LING</a>
+<a href="?logout=true" class="btn btn-danger">Logout</a>
+</div>
+</nav>
+
+<div class="container mt-5">
+<div class="card p-4">
+<h3>Selamat Datang Admin</h3>
+<p><b>Perusahaan:</b> GRUB MAUL LING</p>
+<p><b>CEO:</b> MAULANA AR ROSYID</p>
+<p>Status: Aktif</p>
+</div>
+</div>
+
+<?php } ?>
+
+<footer class="text-center py-3 bg-black">
+© 2026 GRUB MAUL LING | CEO: MAULANA AR ROSYID
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
